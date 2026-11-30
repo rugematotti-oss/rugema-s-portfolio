@@ -61,7 +61,7 @@ chatForm.addEventListener("submit", async (e) => {
     const res = await fetch(CHAT_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message }),
+      body: JSON.stringify({ messages: cbHistory })
     });
     if (!res.ok) throw new Error(res.status);
     const data = await res.json();
