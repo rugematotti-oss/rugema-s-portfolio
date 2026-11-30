@@ -719,7 +719,7 @@ async function cbSend(text) {
 
     const data = await res.json();
     if (data.error) throw new Error(data.error.message || data.error);
-    const reply = data.choices?.[0]?.message?.content || "I'm not sure about that!";
+    const reply = data.reply || "I'm not sure about that!";
 
     // Flag as unknown if bot says it doesn't know
     const unsure = /don't have that info|i don't know|not sure|cannot find|no information/i.test(reply);
